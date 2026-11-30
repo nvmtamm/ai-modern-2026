@@ -108,10 +108,10 @@
 |---|---|---|---|
 | **NFR-01** | **Responsive & Layout Integrity** | Desktop (`≥ 1024px`, chuẩn kiểm thử `1440×900`): lưới 2 hoặc 4 cột cân đối. Mobile (`375×812`): 1 cột dọc, vùng chạm nút lọc và nút xem chi tiết đủ lớn (`≥ 40px`), `document.documentElement.scrollWidth <= window.innerWidth`. | `#6`, `#7` |
 | **NFR-02** | **Performance & Assets** | Tải trang nhanh trên desktop và mobile; ảnh đại diện từ repo công khai có fallback SVG/initials cục bộ để không vỡ UI nếu external URL lỗi. API `/health` và `/api/members` phản hồi dưới `200ms` ở môi trường dev local. | `#5`, `#6`, `#8` |
-| **NFR-03** | **Type Safety & Input Validation** | TypeScript `strict: true` + `noUncheckedIndexedAccess: true`; cổng `tsc --noEmit` chạy trong CI; mọi dữ liệu vào/ra API được parse bằng `zod` (cấm ép kiểu `as` thiếu kiểm tra). | `#4`, `#5`, `#8` |
+| **NFR-03** | **Type Safety & Input Validation** | Backend C# `.NET 8` bật `TreatWarningsAsErrors` + DTO records chuẩn; Frontend TypeScript `strict: true` + `noUncheckedIndexedAccess: true` (`tsc --noEmit`) + parse dữ liệu API bằng `zod`. | `#4`, `#5`, `#8` |
 | **NFR-04** | **Accessibility (a11y)** | Hỗ trợ điều hướng bàn phím (`Tab` qua filter & cards, `Enter`/`Space` mở chi tiết, `Esc` đóng modal nếu dùng modal), thuộc tính semantic ARIA (`role`, `aria-pressed`, `alt` ảnh đại diện). | `#6`, `#7` |
 | **NFR-05** | **Security & Public Repo Hygiene** | Repo `nvmtamm/ai-modern-2026` là **public**: dữ liệu seed chỉ lấy từ thông tin đã công khai trên `github.com/nvmtamm` và email liên hệ được chủ sở hữu cho phép hiển thị (`nvmtamm@gmail.com`); tuyệt đối không commit token/secret; cấu hình qua `.env.example`. | `#4`, `#8` |
-| **NFR-06** | **Containerization & Testability** | Đóng gói multi-stage `Dockerfile` + `docker-compose.yml`, CI tự động chạy typecheck, unit/contract tests, component tests, production build và Playwright E2E happy path (`e2e/E2E-REPORT.md`). | `#7`, `#8` |
+| **NFR-06** | **Containerization & Testability** | Đóng gói tách biệt `backend/Dockerfile` (.NET 8) + `frontend/Dockerfile` (React/Nginx) trong `docker-compose.yml`, CI tự động chạy `dotnet build/test`, `tsc --noEmit`, `vitest`, `vite build` và Playwright E2E (`e2e/E2E-REPORT.md`). | `#7`, `#8` |
 
 ### 5.3 Logical Data Dictionary (Thực thể dữ liệu lõi — khớp [`data/team-seed.json`](../../data/team-seed.json))
 
@@ -179,7 +179,7 @@ Các quyết định đã được Stakeholder (`nvmtamm`) xác nhận trực ti
 1. **Kênh liên hệ hiển thị ở MVP (Stakeholder Q1 / Umbrella `#2` `Q2`):** Hiển thị trực tiếp Gmail **`nvmtamm@gmail.com`** (`mailto:nvmtamm@gmail.com`) cùng link GitHub ở MVP; form gửi tin nhắn trực tiếp (`#9`) giữ ở Phase 2. (`✅ decided` — `nvmtamm`)
 2. **Nguồn thông tin Profile Website giới thiệu Team (Stakeholder Q2):** Sử dụng hồ sơ từ GitHub Profile [`nvmtamm`](https://github.com/nvmtamm) & **Team VETERAN** (FPT University HCMC, Giải Ba SEAL Hackathon 2026). (`✅ decided` — `nvmtamm`)
 3. **Dữ liệu mẫu thành viên & dự án (Stakeholder Q3 / Umbrella `#2` `Q3`):** Sinh bộ seed data mẫu tại [`data/team-seed.json`](../../data/team-seed.json) dựa trên các project công khai của `nvmtamm` (`iot-smart-home-ai-ops`, `EduSphereIELTS`, `computer-vision-yolo-detect`, `dotnet-backend-journey`, `portfolio`); Admin CRUD (`#11`) giữ ở Phase 2. (`✅ decided` — `nvmtamm`)
-4. **Kiến trúc & Tech Stack (Umbrella `#2` `Q1`):** Dùng **Fullstack TypeScript** (`Next.js + React + Tailwind + REST API zod`, `tsc --noEmit` strict) trong Docker thay cho tách Go + protobuf/grpc-gateway. (`⏭ default accepted` — `nvmtamm`)
+4. **Kiến trúc & Tech Stack (Umbrella `#2` `Q1` — updated):** Tách 2 thư mục **`backend/` (C# / ASP.NET Core 8 Web API)** và **`frontend/` (React JS + TypeScript + Vite + Tailwind CSS + `zod`)** trong Docker, gắn kết qua hợp đồng OpenAPI (`contracts/openapi.json`). (`✅ decided` — `nvmtamm`)
 5. **UX Chi tiết thành viên (Umbrella `#2` `Q4`):** Khi nhấn **Xem chi tiết**, mở **Modal/Drawer đồng bộ URL** (`?member=<id>`) hỗ trợ phím `Esc` (hoặc truy cập trực tiếp `/members/[id]`). (`⏭ default accepted` — `nvmtamm`)
 6. **Môi trường deploy & kiểm thử E2E (Umbrella `#2` `Q5`):** Dùng **Docker Compose** local/staging cho bước `/qa-sprint-verify` và `/qa-e2e-test`. (`⏭ default accepted` — `nvmtamm`)
 
