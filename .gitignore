@@ -1,0 +1,26 @@
+# Dependencies
+frontend/node_modules/
+node_modules/
+
+# Frontend build outputs
+frontend/dist/
+frontend/*.tsbuildinfo
+
+# Backend .NET build outputs
+backend/**/bin/
+backend/**/obj/
+
+# Environment & secrets
+.env
+.env*.local
+
+# Test & coverage caches
+coverage/
+frontend/coverage/
+e2e/playwright-report/
+e2e/test-results/
+playwright-report/
+test-results/
+
+# OS
+.DS_Store

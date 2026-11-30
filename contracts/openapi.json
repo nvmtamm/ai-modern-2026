@@ -1,0 +1,246 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Team Introduction Website API",
+    "version": "0.1.0",
+    "description": "Shared REST API contract between C# ASP.NET Core 8 backend/ and React JS frontend/."
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Service health check",
+        "responses": {
+          "200": {
+            "description": "Service is healthy",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HealthResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/team": {
+      "get": {
+        "summary": "Get team overview metadata",
+        "responses": {
+          "200": {
+            "description": "Team overview",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/TeamResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/members": {
+      "get": {
+        "summary": "List team members with optional role filter",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": { "$ref": "#/components/schemas/RoleEnum" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Filtered list of team members",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/MembersListResponse" }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid role query parameter",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiErrorPayload" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/members/{id}": {
+      "get": {
+        "summary": "Get detailed member profile by id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "minLength": 1 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detailed member profile",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/MemberDetailResponse" }
+              }
+            }
+          },
+          "404": {
+            "description": "Member not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiErrorPayload" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "RoleEnum": {
+        "type": "string",
+        "enum": ["PM", "BA", "FE", "BE"]
+      },
+      "TeamOverview": {
+        "type": "object",
+        "required": ["name", "slogan", "description", "ctaLabel", "ctaHref", "contactEmail"],
+        "properties": {
+          "name": { "type": "string" },
+          "slogan": { "type": "string" },
+          "description": { "type": "string" },
+          "ctaLabel": { "type": "string" },
+          "ctaHref": { "type": "string" },
+          "contactEmail": { "type": "string", "format": "email" },
+          "githubUrl": { "type": "string", "format": "uri" },
+          "highlights": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      },
+      "ExperienceItem": {
+        "type": "object",
+        "required": ["company", "position", "period", "summary"],
+        "properties": {
+          "company": { "type": "string" },
+          "position": { "type": "string" },
+          "period": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      },
+      "FeaturedProject": {
+        "type": "object",
+        "required": ["name", "role", "description", "techStack"],
+        "properties": {
+          "name": { "type": "string" },
+          "role": { "type": "string" },
+          "description": { "type": "string" },
+          "techStack": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "url": { "type": "string", "format": "uri" }
+        }
+      },
+      "ContactLinks": {
+        "type": "object",
+        "required": ["email"],
+        "properties": {
+          "email": { "type": "string", "format": "email" },
+          "github": { "type": "string", "format": "uri" },
+          "linkedin": { "type": "string", "format": "uri" }
+        }
+      },
+      "MemberSummary": {
+        "type": "object",
+        "required": ["id", "name", "role", "title", "avatarUrl", "shortBio", "skills"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "role": { "$ref": "#/components/schemas/RoleEnum" },
+          "title": { "type": "string" },
+          "avatarUrl": { "type": "string" },
+          "shortBio": { "type": "string" },
+          "skills": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      },
+      "MemberDetail": {
+        "allOf": [
+          { "$ref": "#/components/schemas/MemberSummary" },
+          {
+            "type": "object",
+            "required": ["experience", "featuredProjects", "links"],
+            "properties": {
+              "experience": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/ExperienceItem" }
+              },
+              "featuredProjects": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/FeaturedProject" }
+              },
+              "links": { "$ref": "#/components/schemas/ContactLinks" }
+            }
+          }
+        ]
+      },
+      "TeamResponse": {
+        "type": "object",
+        "required": ["team"],
+        "properties": {
+          "team": { "$ref": "#/components/schemas/TeamOverview" }
+        }
+      },
+      "MembersListResponse": {
+        "type": "object",
+        "required": ["members", "total"],
+        "properties": {
+          "members": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/MemberSummary" }
+          },
+          "total": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "MemberDetailResponse": {
+        "type": "object",
+        "required": ["member"],
+        "properties": {
+          "member": { "$ref": "#/components/schemas/MemberDetail" }
+        }
+      },
+      "HealthResponse": {
+        "type": "object",
+        "required": ["status", "timestamp"],
+        "properties": {
+          "status": { "type": "string", "enum": ["ok"] },
+          "timestamp": { "type": "string" }
+        }
+      },
+      "ApiErrorPayload": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code", "message"],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": ["INVALID_ROLE", "MEMBER_NOT_FOUND", "INTERNAL_ERROR"]
+              },
+              "message": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
