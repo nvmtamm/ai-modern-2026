@@ -11,21 +11,21 @@ export function HeroSection({ team }: HeroSectionProps) {
   return (
     <header
       id="top"
-      className="relative overflow-hidden border-b border-slate-800/80 bg-slate-950 text-slate-50"
+      className="relative overflow-hidden border-b border-slate-200 bg-slate-50 text-slate-900"
     >
       <img
         src="/images/hero-bg.jpg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-85"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/75 to-slate-950/45"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/90 via-white/70 to-white/30"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/80 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-50/90 to-transparent"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 pt-6 pb-14 sm:px-6 sm:pt-8 sm:pb-20 lg:px-8 lg:pb-24">
@@ -33,48 +33,48 @@ export function HeroSection({ team }: HeroSectionProps) {
           aria-label="Điều hướng chính"
           className="mb-10 flex items-center justify-between gap-4"
         >
-          <span className="font-mono text-xs font-semibold tracking-wider text-slate-400">
+          <span className="font-mono text-xs font-semibold tracking-wider text-slate-600">
             nvmtamm / team-veteran
           </span>
-          <div className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-slate-900/80 p-1 backdrop-blur-md shadow-lg shadow-black/20">
+          <div className="inline-flex items-center gap-1 rounded-full border border-slate-200/90 bg-white/85 p-1 shadow-sm backdrop-blur-md">
             <a
               href="#top"
-              className="rounded-full px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-white/10 hover:text-white"
+              className="rounded-full px-3.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-950"
             >
               Tổng quan
             </a>
             <a
               href="#team"
-              className="rounded-full px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-white/10 hover:text-white"
+              className="rounded-full px-3.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-950"
             >
               Đội ngũ
             </a>
             <a
               href={`mailto:${team.contactEmail}`}
-              className="rounded-full bg-blue-600/90 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-500"
+              className="rounded-full bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-blue-500"
             >
               Liên hệ
             </a>
           </div>
         </nav>
 
-        <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-sky-300 backdrop-blur-sm">
+        <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-blue-200 bg-white/85 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-blue-700 shadow-xs backdrop-blur-sm">
           <span
             aria-hidden="true"
-            className="h-2 w-2 shrink-0 rounded-full bg-sky-400"
+            className="h-2 w-2 shrink-0 rounded-full bg-blue-600"
           />
           <span className="truncate">Engineering Portfolio · PM · BA · FE · BE</span>
         </div>
 
-        <h1 className="mt-5 max-w-4xl text-3xl font-bold tracking-tight text-white break-words sm:text-4xl lg:text-5xl">
+        <h1 className="mt-5 max-w-4xl text-3xl font-bold tracking-tight text-slate-950 break-words sm:text-4xl lg:text-5xl">
           {team.name}
         </h1>
 
-        <p className="mt-4 max-w-3xl text-lg font-medium leading-snug text-sky-300 break-words sm:text-xl">
+        <p className="mt-4 max-w-3xl text-lg font-semibold leading-snug text-blue-700 break-words sm:text-xl">
           {team.slogan}
         </p>
 
-        <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-300 break-words sm:text-lg">
+        <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-700 break-words sm:text-lg">
           {team.description}
         </p>
 
@@ -86,13 +86,13 @@ export function HeroSection({ team }: HeroSectionProps) {
             {highlights.map((highlight) => (
               <li
                 key={highlight}
-                className="flex items-start gap-2.5 rounded-xl border border-slate-800 bg-slate-900/75 px-4 py-3 text-sm leading-snug text-slate-200 backdrop-blur-sm"
+                className="flex items-start gap-2.5 rounded-xl border border-slate-200/90 bg-white/80 px-4 py-3 text-sm leading-snug text-slate-800 shadow-xs backdrop-blur-md"
               >
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 20 20"
                   fill="currentColor"
-                  className="mt-0.5 h-4 w-4 shrink-0 text-sky-400"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-blue-600"
                 >
                   <path
                     fillRule="evenodd"
@@ -109,7 +109,7 @@ export function HeroSection({ team }: HeroSectionProps) {
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <a
             href={team.ctaHref}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             <span>{team.ctaLabel}</span>
             <svg
@@ -128,13 +128,13 @@ export function HeroSection({ team }: HeroSectionProps) {
 
           <a
             href={`mailto:${team.contactEmail}`}
-            className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-sky-400/60 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+            className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border border-slate-300/90 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-xs backdrop-blur-sm transition hover:border-blue-400 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             <svg
               aria-hidden="true"
               viewBox="0 0 20 20"
               fill="currentColor"
-              className="h-4 w-4 shrink-0 text-sky-400"
+              className="h-4 w-4 shrink-0 text-blue-600"
             >
               <path d="M3 4a2 2 0 0 0-2 2v1.161l8.441 4.221a1.25 1.25 0 0 0 1.118 0L19 7.162V6a2 2 0 0 0-2-2H3Z" />
               <path d="m19 8.839-7.77 3.885a2.75 2.75 0 0 1-2.46 0L1 8.839V14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.839Z" />
@@ -147,13 +147,13 @@ export function HeroSection({ team }: HeroSectionProps) {
               href={team.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-sky-400/60 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300/90 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-xs backdrop-blur-sm transition hover:border-blue-400 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
                 fill="currentColor"
-                className="h-4 w-4 shrink-0 text-slate-300"
+                className="h-4 w-4 shrink-0 text-slate-700"
               >
                 <path
                   fillRule="evenodd"
