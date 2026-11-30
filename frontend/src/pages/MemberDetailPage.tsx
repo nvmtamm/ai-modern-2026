@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { MemberDetailContent } from "@/components/MemberDetailContent";
 import type { MemberDetail } from "@/contracts/team";
@@ -9,7 +10,7 @@ export interface MemberDetailPageProps {
   onNavigateHome?: () => void;
 }
 
-/** Standalone /members/:id page view for direct deep links. */
+/** Standalone /members/:id page view matching the dark glassmorphic studio aesthetic. */
 export function MemberDetailPage({
   memberId,
   client,
@@ -52,8 +53,8 @@ export function MemberDetailPage({
   }, [client, memberId]);
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-3xl">
+    <div className="min-h-screen bg-[#060b18] px-4 py-10 text-slate-100 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl">
         <a
           href="/"
           onClick={(event) => {
@@ -62,25 +63,25 @@ export function MemberDetailPage({
               onNavigateHome();
             }
           }}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-xs transition hover:border-blue-300 hover:text-blue-600"
+          className="glass-pill inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-sky-400/50 hover:text-white"
         >
-          <span aria-hidden="true">←</span>
+          <ArrowLeft aria-hidden="true" className="h-4 w-4" />
           <span>Quay lại danh sách Team</span>
         </a>
 
-        <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="glass-modal mt-6 rounded-2xl p-6 sm:p-8">
           {loading ? (
             <div className="animate-pulse space-y-4">
-              <div className="h-20 w-20 rounded-2xl bg-slate-200" />
-              <div className="h-6 w-56 rounded bg-slate-200" />
-              <div className="h-32 rounded-xl bg-slate-100" />
+              <div className="h-20 w-20 rounded-2xl bg-white/10" />
+              <div className="h-6 w-56 rounded bg-white/10" />
+              <div className="h-32 rounded-xl bg-white/5" />
             </div>
           ) : errorMessage ? (
-            <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-6 text-center">
-              <h1 className="text-lg font-bold text-rose-900">{errorMessage}</h1>
+            <div role="alert" className="rounded-xl border border-rose-400/30 bg-rose-950/40 p-6 text-center">
+              <h1 className="text-lg font-bold text-rose-100">{errorMessage}</h1>
               <a
                 href="/"
-                className="mt-4 inline-flex min-h-10 items-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-600"
+                className="mt-4 inline-flex min-h-10 items-center rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-500"
               >
                 Về trang chủ
               </a>

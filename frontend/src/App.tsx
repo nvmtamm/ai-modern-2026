@@ -1,3 +1,4 @@
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { MemberDetailModal } from "@/components/MemberDetailModal";
 import { createFetchTeamClient, type TeamApiClient } from "@/lib/teamClient";
@@ -67,26 +68,29 @@ export default function App({ client }: AppProps) {
     setRouteState({ routeMemberId: null, modalMemberId: null });
   }, []);
 
-  if (routeState.routeMemberId) {
-    return (
-      <MemberDetailPage
-        memberId={routeState.routeMemberId}
-        client={resolvedClient}
-        onNavigateHome={handleNavigateHome}
-      />
-    );
-  }
-
   return (
-    <>
-      <HomePage client={resolvedClient} onSelectMember={handleOpenMemberModal} />
-      {routeState.modalMemberId ? (
-        <MemberDetailModal
-          memberId={routeState.modalMemberId}
+    <MotionConfig reducedMotion="user">
+      {routeState.routeMemberId ? (
+        <MemberDetailPage
+          memberId={routeState.routeMemberId}
           client={resolvedClient}
-          onClose={handleCloseModal}
+          onNavigateHome={handleNavigateHome}
         />
-      ) : null}
-    </>
+      ) : (
+        <>
+          <HomePage client={resolvedClient} onSelectMember={handleOpenMemberModal} />
+          <AnimatePresence>
+            {routeState.modalMemberId ? (
+              <MemberDetailModal
+                key={routeState.modalMemberId}
+                memberId={routeState.modalMemberId}
+                client={resolvedClient}
+                onClose={handleCloseModal}
+              />
+            ) : null}
+          </AnimatePresence>
+        </>
+      )}
+    </MotionConfig>
   );
 }
