@@ -9,18 +9,23 @@ export function HeroSection({ team }: HeroSectionProps) {
   const highlights = team.highlights ?? [];
 
   return (
-    <header className="relative overflow-hidden border-b border-slate-800/80 bg-slate-950 text-slate-50">
-      <div
+    <header
+      id="top"
+      className="relative overflow-hidden border-b border-slate-800/80 bg-slate-950 text-slate-50"
+    >
+      <img
+        src="/images/hero-bg.jpg"
+        alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.06)_1px,transparent_1px)] bg-[size:32px_32px]"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-85"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-80 w-full max-w-4xl -translate-x-1/2 rounded-full bg-blue-600/20 blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/75 to-slate-950/45"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 right-0 h-72 w-72 rounded-full bg-sky-500/15 blur-3xl"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/80 to-transparent"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 pt-6 pb-14 sm:px-6 sm:pt-8 sm:pb-20 lg:px-8 lg:pb-24">
