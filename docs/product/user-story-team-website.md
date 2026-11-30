@@ -68,3 +68,4 @@
 1. Có cần form gửi tin nhắn liên hệ trực tiếp trên web hay chỉ hiển thị link Email/LinkedIn?
 2. Có cần thêm mục **Dự án tiêu biểu của Team** ở phiên bản tiếp theo không?
 3. Có cần trang quản trị (Admin) để tự sửa thông tin thành viên hay cập nhật trực tiếp qua database/seed data ở giai đoạn MVP?
+

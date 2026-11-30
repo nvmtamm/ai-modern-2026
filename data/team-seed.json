@@ -1,0 +1,203 @@
+{
+  "team": {
+    "name": "Team VETERAN · FPTU HCMC",
+    "slogan": "Build. Solve. Grow. — Backend-First Engineering & Autonomous AI Systems",
+    "description": "Đội ngũ kỹ sư phần mềm tại FPT University HCMC (Giải Ba SEAL Hackathon 2026, Học bổng 100% toàn khóa), tập trung xây dựng kiến trúc Backend vững chắc (ASP.NET Core, FastAPI, TypeScript), hệ thống AI đa tác tử (LangGraph, RAG, Qdrant), giao diện React/Next.js hiện đại và quy trình DevSecOps chuẩn hóa.",
+    "ctaLabel": "Khám phá đội ngũ",
+    "ctaHref": "#team",
+    "contactEmail": "nvmtamm@gmail.com",
+    "githubUrl": "https://github.com/nvmtamm",
+    "highlights": [
+      "3rd Prize — SEAL Hackathon 2026 (FPT University & FPT Software)",
+      "100% Full Academic Scholarship — FPT University HCMC (Class of 2024–2028)",
+      "Multi-Agent Systems, Clean Architecture & Cloud-Native Delivery"
+    ]
+  },
+  "members": [
+    {
+      "id": "nguyen-van-minh-tam",
+      "name": "Nguyễn Văn Minh Tâm",
+      "role": "PM",
+      "title": "Team Leader & Product / Technical Lead",
+      "avatarUrl": "https://raw.githubusercontent.com/nvmtamm/iot-smart-home-ai-ops/main/docs/assets/team/member_minh_tam.png",
+      "shortBio": "Sinh viên năm 2 FPT University HCMC (Học bổng 100%), Team Leader Team VETERAN. Định hướng sản phẩm, kiến trúc backend & hệ thống AI đa tác tử.",
+      "skills": [
+        "Product & Sprint Planning",
+        "System Architecture",
+        "ASP.NET Core",
+        "LangGraph / RAG",
+        "DevSecOps & Docker"
+      ],
+      "experience": [
+        {
+          "company": "Team VETERAN — SEAL Hackathon 2026",
+          "position": "Team Leader & Lead Architect",
+          "period": "2026",
+          "summary": "Điều phối team 4 thành viên xây dựng Aegis-IoT đạt Giải Ba SEAL Hackathon 2026 (Track AI-Driven Smart Operations) với kiến trúc 5-Layer Multi-Agent."
+        },
+        {
+          "company": "EduSphere & VeggieLife Projects (FPTU HCMC)",
+          "position": "Lead Architect & Backend Builder",
+          "period": "2025 – 2026",
+          "summary": "Thiết kế kiến trúc Clean Architecture (.NET 8, CQRS) và quy trình CI/CD tự động cho nền tảng luyện thi IELTS và hệ thống gợi ý món ăn AI."
+        }
+      ],
+      "featuredProjects": [
+        {
+          "name": "Aegis-IoT (iot-smart-home-ai-ops)",
+          "role": "Team Leader & Lead Architect",
+          "description": "Nền tảng vận hành & chẩn đoán IoT tự chủ 5 lớp đạt Giải Ba SEAL Hackathon 2026 (Gemini 2.5, LangGraph StateGraph, Qdrant 1024D, TimescaleDB PG16).",
+          "techStack": ["TypeScript", "Python", "LangGraph", "Qdrant", "TimescaleDB", "Docker"],
+          "url": "https://github.com/nvmtamm/iot-smart-home-ai-ops"
+        },
+        {
+          "name": "EduSphere IELTS (EduSphereIELTS)",
+          "role": "Lead Architect",
+          "description": "Nền tảng luyện thi IELTS tích hợp chấm điểm AI (Semantic Kernel + Qdrant), AWS S3 CDN và xác thực Google OAuth 2.0.",
+          "techStack": [".NET 8", "React 19", "TypeScript", "SQL Server", "Docker"],
+          "url": "https://github.com/nvmtamm/EduSphereIELTS"
+        }
+      ],
+      "links": {
+        "email": "nvmtamm@gmail.com",
+        "github": "https://github.com/nvmtamm"
+      }
+    },
+    {
+      "id": "nguyen-le-ky-thu",
+      "name": "Nguyễn Lê Kỳ Thư",
+      "role": "BA",
+      "title": "Business Analyst & Data Analytics",
+      "avatarUrl": "https://raw.githubusercontent.com/nvmtamm/iot-smart-home-ai-ops/main/docs/assets/team/member_ky_thu.png",
+      "shortBio": "Phân tích nghiệp vụ, chuẩn hóa User Story/SRS và phân tích dữ liệu người dùng cho các sản phẩm AI & Web.",
+      "skills": [
+        "Business Analysis",
+        "SRS & User Stories",
+        "Data Analytics",
+        "UI/UX Research",
+        "Acceptance Testing"
+      ],
+      "experience": [
+        {
+          "company": "Team VETERAN — SEAL Hackathon 2026",
+          "position": "UI/UX & Data Analytics Member",
+          "period": "2026",
+          "summary": "Phân tích luồng vận hành cảnh báo thiết bị IoT, chuẩn hóa chỉ số chẩn đoán và thiết kế cấu trúc thông tin cho Aegis-IoT."
+        }
+      ],
+      "featuredProjects": [
+        {
+          "name": "Aegis-IoT Smart Operations Analytics",
+          "role": "Business & Data Analytics",
+          "description": "Xây dựng luồng phân tích dữ liệu cảm biến và kịch bản vận hành khép kín cho bài toán Smart Home & Building Operations.",
+          "techStack": ["Analytics", "UI/UX Flows", "TimescaleDB Metrics", "Documentation"],
+          "url": "https://github.com/nvmtamm/iot-smart-home-ai-ops"
+        },
+        {
+          "name": "Team & Personal Portfolio Blueprint",
+          "role": "Information Architecture & UX",
+          "description": "Chuẩn hóa cấu trúc hồ sơ năng lực, hành trình khách truy cập và tiêu chí chấp nhận (AC1–AC5).",
+          "techStack": ["HTML", "CSS", "JavaScript", "UX Wireframes"],
+          "url": "https://github.com/nvmtamm/portfolio"
+        }
+      ],
+      "links": {
+        "email": "nvmtamm@gmail.com",
+        "github": "https://github.com/nvmtamm/iot-smart-home-ai-ops"
+      }
+    },
+    {
+      "id": "nguyen-ngoc-anh",
+      "name": "Nguyễn Ngọc Anh",
+      "role": "FE",
+      "title": "Frontend Developer & AI/ML UI Engineer",
+      "avatarUrl": "https://raw.githubusercontent.com/nvmtamm/iot-smart-home-ai-ops/main/docs/assets/team/member_ngoc_anh.png",
+      "shortBio": "Phát triển giao diện web hiện đại với React 19, TypeScript, Tailwind CSS và tích hợp trực quan hóa dữ liệu AI.",
+      "skills": [
+        "React 19",
+        "TypeScript",
+        "Next.js",
+        "Tailwind CSS v4",
+        "Vite & Playwright"
+      ],
+      "experience": [
+        {
+          "company": "Team VETERAN — SEAL Hackathon 2026",
+          "position": "Frontend UI/UX & AI Engineer",
+          "period": "2026",
+          "summary": "Xây dựng giao diện dashboard chẩn đoán thời gian thực cho Aegis-IoT bằng React 19, Vite và Tailwind CSS v4."
+        }
+      ],
+      "featuredProjects": [
+        {
+          "name": "Aegis-IoT Real-Time Dashboard",
+          "role": "Frontend UI/UX & ML Engineer",
+          "description": "Giao diện điều hành trực quan cho hệ thống đa tác tử IoT với trạng thái phản hồi tức thời và responsive layout.",
+          "techStack": ["React 19", "TypeScript", "Vite", "Tailwind CSS v4"],
+          "url": "https://github.com/nvmtamm/iot-smart-home-ai-ops"
+        },
+        {
+          "name": "EduSphere IELTS Web Workspace",
+          "role": "Frontend Contributor",
+          "description": "Giao diện luyện thi Computer-Delivered IELTS hỗ trợ bố cục chia đôi màn hình và đồng bộ trạng thái làm bài.",
+          "techStack": ["React 19", "TypeScript", "TanStack Query", "Tailwind CSS v4"],
+          "url": "https://github.com/nvmtamm/EduSphereIELTS"
+        }
+      ],
+      "links": {
+        "email": "nvmtamm@gmail.com",
+        "github": "https://github.com/nvmtamm/EduSphereIELTS"
+      }
+    },
+    {
+      "id": "ngo-thi-kim-ngan",
+      "name": "Ngô Thị Kim Ngân",
+      "role": "BE",
+      "title": "Backend & IoT Systems Engineer",
+      "avatarUrl": "https://raw.githubusercontent.com/nvmtamm/iot-smart-home-ai-ops/main/docs/assets/team/member_kim_ngan.png",
+      "shortBio": "Thiết kế Backend API, xử lý nghiệp vụ agent, cơ sở dữ liệu thời gian thực và đóng gói microservice bằng Docker.",
+      "skills": [
+        "FastAPI / Python",
+        "ASP.NET Core",
+        "TimescaleDB & SQL",
+        "Qdrant & RabbitMQ",
+        "Docker Compose"
+      ],
+      "experience": [
+        {
+          "company": "Team VETERAN — SEAL Hackathon 2026",
+          "position": "Backend & IoT Systems Engineer",
+          "period": "2026",
+          "summary": "Thiết kế Agent & Business Logic cho hệ thống Aegis-IoT sử dụng FastAPI, Mosquitto MQTT, RabbitMQ AMQP và TimescaleDB."
+        }
+      ],
+      "featuredProjects": [
+        {
+          "name": "Aegis-IoT Backend & Messaging Pipeline",
+          "role": "Backend & Business Logic Engineer",
+          "description": "Xử lý luồng dữ liệu sự kiện qua RabbitMQ AMQP, MQTT và lưu trữ vector/time-series phục vụ chẩn đoán lỗi tự động.",
+          "techStack": ["Python", "FastAPI", "RabbitMQ", "MQTT", "TimescaleDB", "Qdrant"],
+          "url": "https://github.com/nvmtamm/iot-smart-home-ai-ops"
+        },
+        {
+          "name": "VeggieLife Vision Microservice (YOLOv8)",
+          "role": "Backend Container Architecture",
+          "description": "Dịch vụ nhận diện nguyên liệu thực vật qua ảnh chụp bằng FastAPI, YOLOv8 và container Docker đa tầng trên Cloud Run.",
+          "techStack": ["Python 3.11", "FastAPI", "YOLOv8", "Docker"],
+          "url": "https://github.com/nvmtamm/computer-vision-yolo-detect"
+        },
+        {
+          "name": "ASP.NET Core Backend Journey",
+          "role": "Backend Reference Stack",
+          "description": "Bộ mẫu thực hành chuẩn hóa C# và ASP.NET Core Web API cho các dịch vụ backend doanh nghiệp.",
+          "techStack": ["C#", "ASP.NET Core", "REST API"],
+          "url": "https://github.com/nvmtamm/dotnet-backend-journey"
+        }
+      ],
+      "links": {
+        "email": "nvmtamm@gmail.com",
+        "github": "https://github.com/nvmtamm/dotnet-backend-journey"
+      }
+    }
+  ]
+}
