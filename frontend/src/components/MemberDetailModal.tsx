@@ -74,7 +74,7 @@ export function MemberDetailModal({
         role="dialog"
         aria-modal="true"
         aria-label={member ? `Hồ sơ chi tiết của ${member.name}` : "Hồ sơ chi tiết thành viên"}
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
       >
         <div className="mb-4 flex items-center justify-between gap-4">
           <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
