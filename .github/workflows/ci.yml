@@ -1,0 +1,196 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  backend-ci:
+    name: Backend (.NET 8)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Verify .NET SDK version
+        run: dotnet --version
+
+      - name: Restore backend dependencies
+        run: dotnet restore backend/TeamApi.sln
+
+      - name: Build backend (Release, warnings as errors)
+        run: dotnet build backend/TeamApi.sln -c Release --no-restore -p:TreatWarningsAsErrors=true
+
+      - name: Run backend tests
+        run: dotnet test backend/TeamApi.sln -c Release --no-build --verbosity normal
+
+  frontend-ci:
+    name: Frontend (React + TypeScript)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Typecheck (tsc --noEmit)
+        run: npm run typecheck
+
+      - name: Run frontend unit and contract tests
+        run: npm test
+
+      - name: Build production bundle
+        run: npm run build
+
+  e2e-ci:
+    name: E2E Smoke Gate (Playwright)
+    needs: [backend-ci, frontend-ci]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose configuration
+        run: docker compose config -q
+
+      - name: Check for Playwright E2E suite
+        id: check_e2e
+        run: |
+          if [ -f "e2e/playwright.config.ts" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "e2e/playwright.config.ts not found yet; skipping Playwright E2E tests."
+          fi
+
+      - name: Setup .NET 8 SDK
+        if: steps.check_e2e.outputs.present == 'true'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Setup Node.js 22
+        if: steps.check_e2e.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build backend for E2E
+        if: steps.check_e2e.outputs.present == 'true'
+        run: dotnet build backend/TeamApi.sln -c Release -p:TreatWarningsAsErrors=true
+
+      - name: Build frontend preview bundle for E2E
+        if: steps.check_e2e.outputs.present == 'true'
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Playwright and Chromium
+        if: steps.check_e2e.outputs.present == 'true'
+        working-directory: e2e
+        run: |
+          if [ -f "package-lock.json" ]; then
+            npm ci
+          elif [ -f "package.json" ]; then
+            npm install
+          fi
+          npx playwright install --with-deps chromium
+
+      - name: Start fullstack services and run Playwright E2E tests
+        if: steps.check_e2e.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          BACKEND_PID=""
+          FRONTEND_PID=""
+          cleanup() {
+            if [ -n "$FRONTEND_PID" ]; then
+              kill "$FRONTEND_PID" 2>/dev/null || true
+            fi
+            if [ -n "$BACKEND_PID" ]; then
+              kill "$BACKEND_PID" 2>/dev/null || true
+            fi
+          }
+          trap cleanup EXIT
+
+          ASPNETCORE_URLS="http://127.0.0.1:5000" \
+          TEAM_SEED_PATH="${{ github.workspace }}/data/team-seed.json" \
+          CORS_ALLOWED_ORIGINS="http://localhost:3000,http://127.0.0.1:3000" \
+          dotnet backend/src/TeamApi/bin/Release/net8.0/TeamApi.dll > /tmp/backend-e2e.log 2>&1 &
+          BACKEND_PID=$!
+
+          (
+            cd frontend
+            VITE_BACKEND_PROXY_TARGET="http://127.0.0.1:5000" \
+            exec ./node_modules/.bin/vite preview --host 127.0.0.1 --port 3000 --strictPort
+          ) > /tmp/frontend-e2e.log 2>&1 &
+          FRONTEND_PID=$!
+
+          echo "Waiting for backend /health on 127.0.0.1:5000..."
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5000/health >/dev/null 2>&1; then
+              break
+            fi
+            if ! kill -0 "$BACKEND_PID" 2>/dev/null; then
+              echo "Backend exited prematurely:"
+              cat /tmp/backend-e2e.log
+              exit 1
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:5000/health || { cat /tmp/backend-e2e.log; exit 1; }
+
+          echo "Waiting for frontend preview on 127.0.0.1:3000..."
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/ >/dev/null 2>&1; then
+              break
+            fi
+            if ! kill -0 "$FRONTEND_PID" 2>/dev/null; then
+              echo "Frontend preview exited prematurely:"
+              cat /tmp/frontend-e2e.log
+              exit 1
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3000/ >/dev/null || { cat /tmp/frontend-e2e.log; exit 1; }
+
+          cd e2e
+          BASE_URL="http://127.0.0.1:3000" \
+          API_BASE_URL="http://127.0.0.1:5000" \
+          npx playwright test
+
+      - name: Upload Playwright E2E report
+        if: always() && steps.check_e2e.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-e2e-report
+          path: |
+            e2e/playwright-report
+            e2e/test-results
+          if-no-files-found: ignore
