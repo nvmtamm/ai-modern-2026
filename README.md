@@ -7,7 +7,7 @@ Repository triển khai và quản lý vòng đời phần mềm cho **Website g
 
 ## Trạng thái vòng đời hiện tại (SDLC Stage)
 
-- **Stage hiện tại:** `1 Define` & `2 Design` (đã chốt nguồn profile, email `nvmtamm@gmail.com` và dữ liệu mẫu [`data/team-seed.json`](data/team-seed.json); còn 3 quyết định kỹ thuật `Q1`, `Q4`, `Q5` trên `#2` đang chờ xác nhận để chuyển PRD/Design sang `accepted`)
+- **Stage hiện tại:** Đã chốt Gate 1 (`Define`) & Gate 2 (`Design`) (`Status: accepted`, đóng `#3`) → sẵn sàng triển khai lát cắt Contract-first (`#4` → `#5`, `#6`, `#8` → `#7`)
 - **GitHub Project Board:** [Team Website MVP — AI Thực Chiến 2026 (Project #4)](https://github.com/users/nvmtamm/projects/4)
 - **Sprint Umbrella:** [Issue #2 — Sprint 2026-W49: Team Introduction Website MVP](https://github.com/nvmtamm/ai-modern-2026/issues/2)
 - **Release Verification Ticket:** [Issue #1 — Release verification: next release](https://github.com/nvmtamm/ai-modern-2026/issues/1)
@@ -17,8 +17,8 @@ Repository triển khai và quản lý vòng đời phần mềm cho **Website g
 | Tài liệu / Artifact | Vai trò | Trạng thái | Đường dẫn |
 |---|---|---|---|
 | User Story đầu vào | Yêu cầu gốc từ Stakeholder | Baseline | [`docs/product/user-story-team-website.md`](docs/product/user-story-team-website.md) |
-| **PRD & SRS** | Phân tích sản phẩm, FR/NFR, AC, Traceability | `draft` (đã chốt Q1–Q3 từ user) | [`docs/product/team-website.md`](docs/product/team-website.md) |
-| **Architecture Design** | Kiến trúc hệ thống, typed contracts, TDD/E2E plan | `proposed` (chờ chốt Q1, Q4, Q5) | [`docs/architecture/team-website.md`](docs/architecture/team-website.md) |
+| **PRD & SRS** | Phân tích sản phẩm, FR/NFR, AC, Traceability | `accepted` (chốt Q1–Q5) | [`docs/product/team-website.md`](docs/product/team-website.md) |
+| **Architecture Design** | Kiến trúc hệ thống, typed contracts, TDD/E2E plan | `accepted` (chốt Q1, Q4, Q5) | [`docs/architecture/team-website.md`](docs/architecture/team-website.md) |
 | **Team Seed Data** | Dữ liệu mẫu 4 thành viên (`PM`, `BA`, `FE`, `BE`) từ project thật trên `nvmtamm` | Ready for `#4` | [`data/team-seed.json`](data/team-seed.json) |
 
 ## Phạm vi MVP (Phase 1 — Iteration 1)

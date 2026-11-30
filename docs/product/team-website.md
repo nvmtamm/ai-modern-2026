@@ -1,7 +1,7 @@
 # PRD & SRS: Website giới thiệu Team (PM, BA, FE, BE)
 
 **Date:** 2026-11-30  
-**Status:** draft (đã chốt dữ liệu profile/email/seed từ Stakeholder; còn chờ xác nhận 3 câu hỏi kỹ thuật `Q1`, `Q4`, `Q5` trên [Issue #2](https://github.com/nvmtamm/ai-modern-2026/issues/2) để chuyển `accepted`)  
+**Status:** accepted (đã chốt toàn bộ `Q1–Q5` với Stakeholder/Team `nvmtamm`)  
 **Owner:** Stakeholder / BA / PM (`nvmtamm`)  
 **Source Input:** [`docs/product/user-story-team-website.md`](user-story-team-website.md) · [`github.com/nvmtamm`](https://github.com/nvmtamm)  
 **Seed Data Baseline:** [`data/team-seed.json`](../../data/team-seed.json)  
@@ -179,18 +179,17 @@ Các quyết định đã được Stakeholder (`nvmtamm`) xác nhận trực ti
 1. **Kênh liên hệ hiển thị ở MVP (Stakeholder Q1 / Umbrella `#2` `Q2`):** Hiển thị trực tiếp Gmail **`nvmtamm@gmail.com`** (`mailto:nvmtamm@gmail.com`) cùng link GitHub ở MVP; form gửi tin nhắn trực tiếp (`#9`) giữ ở Phase 2. (`✅ decided` — `nvmtamm`)
 2. **Nguồn thông tin Profile Website giới thiệu Team (Stakeholder Q2):** Sử dụng hồ sơ từ GitHub Profile [`nvmtamm`](https://github.com/nvmtamm) & **Team VETERAN** (FPT University HCMC, Giải Ba SEAL Hackathon 2026). (`✅ decided` — `nvmtamm`)
 3. **Dữ liệu mẫu thành viên & dự án (Stakeholder Q3 / Umbrella `#2` `Q3`):** Sinh bộ seed data mẫu tại [`data/team-seed.json`](../../data/team-seed.json) dựa trên các project công khai của `nvmtamm` (`iot-smart-home-ai-ops`, `EduSphereIELTS`, `computer-vision-yolo-detect`, `dotnet-backend-journey`, `portfolio`); Admin CRUD (`#11`) giữ ở Phase 2. (`✅ decided` — `nvmtamm`)
+4. **Kiến trúc & Tech Stack (Umbrella `#2` `Q1`):** Dùng **Fullstack TypeScript** (`Next.js + React + Tailwind + REST API zod`, `tsc --noEmit` strict) trong Docker thay cho tách Go + protobuf/grpc-gateway. (`⏭ default accepted` — `nvmtamm`)
+5. **UX Chi tiết thành viên (Umbrella `#2` `Q4`):** Khi nhấn **Xem chi tiết**, mở **Modal/Drawer đồng bộ URL** (`?member=<id>`) hỗ trợ phím `Esc` (hoặc truy cập trực tiếp `/members/[id]`). (`⏭ default accepted` — `nvmtamm`)
+6. **Môi trường deploy & kiểm thử E2E (Umbrella `#2` `Q5`):** Dùng **Docker Compose** local/staging cho bước `/qa-sprint-verify` và `/qa-e2e-test`. (`⏭ default accepted` — `nvmtamm`)
 
 ---
 
 ## 9. Open questions & assumptions
 
-### 9.1 Câu hỏi mở kỹ thuật còn lại trên Umbrella `#2`
+### 9.1 Câu hỏi mở kỹ thuật trên Umbrella `#2`
 
-| ID | Liên quan | Câu hỏi cần chốt | Default đề xuất (chưa tự áp dụng) | Người quyết định | Trạng thái |
-|---|---|---|---|---|---|
-| **Q1** | `#3`, Arch | Dùng fullstack TypeScript (`Next.js + React + Tailwind + REST API zod` trong Docker) hay tách Go + protobuf/grpc-gateway? | Fullstack TypeScript trong Docker (`tsc --noEmit` strict + `zod`) | Architect / Team | ❓ open |
-| **Q4** | `#7`, AC2 | Nhấn **Xem chi tiết** mở Modal/Drawer (đồng bộ URL, hỗ trợ `Esc`) hay chuyển trang `/members/[id]`? | Modal/Drawer đồng bộ URL (hỗ trợ `Esc`) hoặc route `/members/[id]` | Product / FE | ❓ open |
-| **Q5** | `#8`, `#1` | Môi trường deploy để chạy `/qa-sprint-verify` & `/qa-e2e-test`? | `Docker Compose` local / staging container | DevOps / Team | ❓ open |
+_Không còn câu hỏi mở nào chặn Sprint 1 — toàn bộ `Q1–Q5` đã được chốt (`✅ decided` / `⏭ default accepted`)._
 
 ### 9.2 Giả định (Assumptions to validate)
 1. **Phân vai 4 thành viên Team VETERAN trên ma trận MVP:** Dựa trên danh sách công khai từ `iot-smart-home-ai-ops` README, dữ liệu mẫu gán 4 thành viên thật vào đúng 4 vai trò MVP (`PM`: Nguyễn Văn Minh Tâm, `BA`: Nguyễn Lê Kỳ Thư, `FE`: Nguyễn Ngọc Anh, `BE`: Ngô Thị Kim Ngân); có thể điều chỉnh lại nhãn vai trò trong `data/team-seed.json` bất kỳ lúc nào mà không sửa mã nguồn UI.

@@ -1,7 +1,7 @@
 # Design: Website giới thiệu Team (PM, BA, FE, BE)
 
 **Date:** 2026-11-30  
-**Status:** proposed (chờ xác nhận 3 câu hỏi kỹ thuật `Q1`, `Q4`, `Q5` trên [Issue #2](https://github.com/nvmtamm/ai-modern-2026/issues/2))  
+**Status:** accepted (đã chốt `Q1`, `Q4`, `Q5` với Stakeholder/Team `nvmtamm`)  
 **Stack:** TypeScript 5.x (Node 22 LTS, Next.js App Router + React + Tailwind CSS + `zod`) + Docker / Docker Compose  
 **PRD / SRS:** [`docs/product/team-website.md`](../product/team-website.md) · **Seed Baseline:** [`data/team-seed.json`](../../data/team-seed.json)
 
@@ -33,7 +33,7 @@ flowchart LR
 ### Components
 1. **Shared Contracts (`src/contracts/`)** — Định nghĩa `RoleSchema`, `TeamOverviewSchema`, `MemberSummarySchema`, `MemberDetailSchema`, `ApiErrorSchema` bằng `zod` và suy xuất kiểu TypeScript tĩnh (`z.infer`).
 2. **Backend API & Repository (`src/server/` + `src/app/api/`)** — Nạp [`data/team-seed.json`](../../data/team-seed.json), cung cấp các endpoint RESTful (`GET /api/team`, `GET /api/members`, `GET /api/members/:id`, `GET /health`), validate query params và response payload tại biên bằng `zod`, trả chuẩn `400` / `404` / `500`.
-3. **Frontend Web UI (`src/app/` + `src/components/`)** — Trang `/` gồm Hero/About + CTA (`#team`) + liên hệ `mailto:nvmtamm@gmail.com`, thanh lọc vai trò (`All`, `PM`, `BA`, `FE`, `BE`), lưới thẻ 4 thành viên, trạng thái Loading skeleton / Empty / Error + Retry, và Modal/Drawer (hoặc route `/members/[id]`) hiển thị chi tiết kinh nghiệm, dự án tiêu biểu và liên kết liên hệ (`nvmtamm@gmail.com`, `GitHub`).
+3. **Frontend Web UI (`src/app/` + `src/components/`)** — Trang `/` gồm Hero/About + CTA (`#team`) + liên hệ `mailto:nvmtamm@gmail.com`, thanh lọc vai trò (`All`, `PM`, `BA`, `FE`, `BE`), lưới thẻ 4 thành viên, trạng thái Loading skeleton / Empty / Error + Retry, và **Modal/Drawer đồng bộ URL** (`?member=<id>`, hỗ trợ phím `Esc`, kèm route fallback `/members/[id]`) hiển thị chi tiết kinh nghiệm, dự án tiêu biểu và liên kết liên hệ (`nvmtamm@gmail.com`, `GitHub`).
 4. **Container & CI (`Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml`)** — Đóng gói multi-stage container chạy production build, healthcheck qua `/health`, và cổng kiểm tra tự động trên PR/push.
 
 ### Data Flow & Failure Paths
